@@ -1,21 +1,21 @@
 module tb_laser_tag_vest;
 
-  logic       tb_clk;
-  logic       tb_nrst;
-  logic       tb_start;
-  logic       tb_hit;
-  logic       tb_heal;
+  logic tb_clk;
+  logic tb_nrst;
+  logic tb_start;
+  logic tb_hit;
+  logic tb_heal;
   logic [1:0] tb_health;
-  logic       tb_vuln;
+  logic tb_vuln;
 
   moduleName DUT (
-    .clk   (tb_clk),
-    .nrst  (tb_nrst),
+    .clk (tb_clk),
+    .nrst (tb_nrst),
     .start (tb_start),
-    .hit   (tb_hit),
-    .heal  (tb_heal),
+    .hit (tb_hit),
+    .heal (tb_heal),
     .health(tb_health),
-    .vuln  (tb_vuln)
+    .vuln (tb_vuln)
   );
 
   // Clock?
@@ -27,6 +27,5 @@ module tb_laser_tag_vest;
     tb_clk = 1'b1;
     #(CLK_PERIOD / 2);
   end
-
-
+  
 endmodule
