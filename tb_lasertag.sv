@@ -8,6 +8,9 @@ module tb_lasertag;
   logic [1:0] tb_health;
   logic tb_vuln;
 
+  int tests_ran;
+  int tests_passed;
+
   moduleName DUT (
     .clk (tb_clk),
     .nrst (tb_nrst),
@@ -41,8 +44,17 @@ module tb_lasertag;
   endtask
 
   initial begin
+    $dumpfile("waveform.fst");
+    $dumpvars;
     reset_state;
-    $display("tb done");
+    tests_ran=0;
+    tests_passed=0;
+ 
+    // Test 1: get hit twice really quickly
+
+    //
+
+    $display("Tests passed: %0d out of %0d.", tests_passed, tests_ran);
     $finish;
   end
 endmodule
