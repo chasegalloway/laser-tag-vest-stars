@@ -43,16 +43,36 @@ module tb_lasertag;
     end
   endtask
 
+  //expect is what you hope {tb_health, tb_vuln} to be
+  task verify_state(logic [2:0] expect);
+    begin
+      if ({tb_health, tb_vuln} == expect)
+        tests_passed++;
+      else
+        $display("Error for test %0d: {health, vuln} expected was %0d, recieved %0d instead.", tests_ran, expect, {tb_health, tb_vuln})
+      tests_ran++;
+    end
+  endtask
+
   initial begin
     $dumpfile("waveform.fst");
     $dumpvars;
-    reset_state;
+
     tests_ran=0;
     tests_passed=0;
  
-    // Test 1: get hit twice really quickly
+    // Test 1: get hit for 2.99 seconds
+    reset_state;
+    tb_hit = 1'b1;
+    repeat(299) @(posedge tb_clk);
+    tb_hit = 1'b0;
+    verify_state(3'b101);
 
-    //
+    // Test 2: hit, heal, hit
+
+    // Test 3: eliminated
+
+    // Test 4: healed while invulnerable
 
     $display("Tests passed: %0d out of %0d.", tests_passed, tests_ran);
     $finish;
