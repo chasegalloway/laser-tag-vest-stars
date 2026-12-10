@@ -1,2 +1,1 @@
-i just wanna make a file just as a base for the actual project -micah
-hello world!
+This is our STARS CDS project for Fall 2026. We made a simple lazer tag vest for our project  
